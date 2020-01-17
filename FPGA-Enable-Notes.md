@@ -1,4 +1,4 @@
-`
+```
 #!/bin/sh -e
 
 script=$0
@@ -37,4 +37,4 @@ if [[ $(lspci -d ${vendor_id}:${vf_device_id} | wc -l) -ne $(expr ${num_fpga} \*
 fi
 echo "Successfully created all VFs"
 exit 0
-`
+```
