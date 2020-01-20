@@ -1,8 +1,8 @@
 # Build DPDK
 ```
-yum groupinstall "Development Tools"  
-yum install numactl-devel kernel-rt-devel
-git clone git@github.com:DPDK/dpdk.git  
+yum groupinstall -y "Development Tools"  
+yum install -y numactl-devel kernel-rt-devel
+GIT_SSL_NO_VERIFY=true git clone git@github.com:DPDK/dpdk.git  
 cd dpdk/  
 make install T=x86_64-native-linuxapp-gcc  
 ```
