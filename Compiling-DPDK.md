@@ -1,7 +1,7 @@
 # Build DPDK
 ```
 yum groupinstall "Development Tools"  
-yum install numctl-devel kernel-rt-headers  
+yum install numactl-devel kernel-rt-devel
 git clone git@github.com:DPDK/dpdk.git  
 cd dpdk/  
 make install T=x86_64-native-linuxapp-gcc  
