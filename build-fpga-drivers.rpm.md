@@ -1,4 +1,5 @@
 ```
+cd /root
 rpmdev-setuptree
 mv /home/heat-admin/fpga-drivers.spec rpmbuild/SPECS/
 mv /home/heat-admin/fpga-drivers.tgz rpmbuild/SOURCES/
