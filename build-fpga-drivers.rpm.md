@@ -1,4 +1,8 @@
+```
 rpmdev-setuptree
 mv /home/heat-admin/fpga-drivers.spec rpmbuild/SPECS/
 mv /home/heat-admin/fpga-drivers.tgz rpmbuild/SOURCES/
 rpmbuild -ba rpmbuild/SPECS/fpga-drivers.spec 
+cp rpmbuild/RPMS/x86_64/fpga-drivers-1.0-1.el7.x86_64.rpm /home/heat-admin/
+chown -R heat-admin /home/heat-admin
+```
