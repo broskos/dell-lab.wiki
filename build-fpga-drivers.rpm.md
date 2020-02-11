@@ -1,4 +1,5 @@
 ```
+on the RT compute node:
 cd /root
 rpmdev-setuptree
 mv /home/heat-admin/fpga-drivers.spec rpmbuild/SPECS/
