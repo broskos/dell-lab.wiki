@@ -13,8 +13,9 @@ tar -cvzf fpga-drivers.tgz fpga-drivers/*
 
 Now we need to create the fpga-drivers rpm. 
 Copy the updated fpga-drivers.tgz file and the [fpga-drivers.spec](https://github.com/broskos/dell-lab/blob/master/fpga-drivers/fpga-drivers.spec) to a RT compute node
+
+### on the RT compute node:
 ```
-on the RT compute node:
 cd /root
 rpmdev-setuptree
 mv /home/heat-admin/fpga-drivers.spec rpmbuild/SPECS/
