@@ -24,5 +24,5 @@ cp rpmbuild/RPMS/x86_64/fpga-drivers-1.0-1.el7.x86_64.rpm /home/heat-admin/
 chown -R heat-admin /home/heat-admin
 ```
 
-Now the fpga-drivers-1.0-1.el7.x86_64.rpm can be copied back to the undercloud server and is used by the script which creates the RT image here:
+Now the fpga-drivers-1.0-1.el7.x86_64.rpm can be copied back to the undercloud server and is used by the script which creates the RT image here:  
 https://github.com/broskos/dell-lab/blob/master/scripts/3.1-create-upload-rt-image.sh#L30
