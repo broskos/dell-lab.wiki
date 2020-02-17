@@ -6,7 +6,7 @@ git clone https://github.com/DPDK/dpdk.git
 cd dpdk/  
 make install T=x86_64-native-linuxapp-gcc  DESTDIR=install
 ```
-## install igb_uio.ko mod and configure VFs
+## Manually install igb_uio.ko mod and configure VFs
 ```
 cd /home/heat-admin/dpdk
 modprobe uio
