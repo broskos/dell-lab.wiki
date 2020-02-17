@@ -1,3 +1,5 @@
+First we need to build DPDK on the Realtime compute node as described here:
+
 ```
 on the RT compute node:
 cd /root
