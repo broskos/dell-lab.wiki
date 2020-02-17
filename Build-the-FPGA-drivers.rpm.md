@@ -11,6 +11,8 @@ tar -xvf fpga-drivers.tgz
 tar -cvzf fpga-drivers.tgz fpga-drivers/*
 ```
 
+Now we need to create the fpga-drivers rpm. 
+Copy the updated fpga-drivers.tgz file and the [fpga-drivers.spec](https://github.com/broskos/dell-lab/blob/master/fpga-drivers/fpga-drivers.spec) to a RT compute node
 ```
 on the RT compute node:
 cd /root
@@ -21,3 +23,6 @@ rpmbuild -ba rpmbuild/SPECS/fpga-drivers.spec
 cp rpmbuild/RPMS/x86_64/fpga-drivers-1.0-1.el7.x86_64.rpm /home/heat-admin/
 chown -R heat-admin /home/heat-admin
 ```
+
+Now the fpga-drivers-1.0-1.el7.x86_64.rpm can be copied back to the undercloud server and is used by the script which creates the RT image here:
+https://github.com/broskos/dell-lab/blob/master/scripts/3.1-create-upload-rt-image.sh#L30
