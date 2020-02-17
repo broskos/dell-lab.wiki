@@ -1,4 +1,5 @@
-First we need to build DPDK on the Realtime compute node as described here:
+First we need to build DPDK on the Realtime compute node as described here:  
+[Compiling DPDK]
 
 ```
 on the RT compute node:
