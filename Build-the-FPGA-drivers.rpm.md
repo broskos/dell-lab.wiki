@@ -1,3 +1,7 @@
+The fpga-drivers rpm contains: 
+- igb_uio.ko compiled from DPDK on the current RT kernel
+- a configuration script which loads the igb_uio driver for the FPGA PF creates 2 VFs per FPGA card and loads 
+
 First we need to build DPDK on the Realtime compute node as described here:  
 [Compiling DPDK](https://github.com/broskos/dell-lab/wiki/Compiling-DPDK)
 
