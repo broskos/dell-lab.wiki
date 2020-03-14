@@ -16,7 +16,7 @@ wget https://github.com/broskos/dell-lab/raw/master/fpga-drivers/fpga-drivers.sp
 mkdir /home/heat-admin/fpga-drivers
 tar -xvzf fpga-drivers.tgz -C /home/heat-admin/fpga-drivers
 # replace fpga-drivers/usr/local/lib/igb_uio.ko with the file from the compiled DPDK
-cp /home/heat-admin/dpdk/x86_64-native-linuxapp-gcc/build/kernel/linux/igb_uio/igb_uio.ko /home/heat-admin/fpga-drivers/usr/local/lib/igb_uio.ko
+cp /home/heat-admin/dpdk/x86_64-native-linux-gcc/build/kernel/linux/igb_uio/igb_uio.ko /home/heat-admin/fpga-drivers/usr/local/lib/igb_uio.ko
 # then recreate the fpga-drivers.tgz
 tar -cvzf fpga-drivers.tgz fpga-drivers/*
 ```
