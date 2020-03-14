@@ -10,10 +10,11 @@ First we need to build DPDK on the Realtime compute node as described here:
 Then we need to replace the igb_uio.ko file in the [fpga-drivers.tgz](https://github.com/broskos/dell-lab/blob/master/fpga-drivers/fpga-drivers.tgz) file.  
 
 ```
-cd /home/stack
+cd /home/heat-admin
 wget https://github.com/broskos/dell-lab/blob/master/fpga-drivers/fpga-drivers.tgz
 wget https://github.com/broskos/dell-lab/blob/master/fpga-drivers/fpga-drivers.spec
-tar -xvf fpga-drivers.tgz
+mkdir /home/heat-admin/fpga-drivers
+tar -xvzf fpga-drivers.tgz -C /home/heat-admin/fpga-drivers
 # replace fpga-drivers/usr/local/lib/igb_uio.ko with the file from the complied DPDK
 # then recreate the fpga-drivers.tgz
 tar -cvzf fpga-drivers.tgz fpga-drivers/*
