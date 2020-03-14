@@ -11,8 +11,8 @@ Then we need to replace the igb_uio.ko file in the [fpga-drivers.tgz](https://gi
 
 ```
 cd /home/heat-admin
-wget https://github.com/broskos/dell-lab/blob/master/fpga-drivers/fpga-drivers.tgz
-wget https://github.com/broskos/dell-lab/blob/master/fpga-drivers/fpga-drivers.spec
+wget https://github.com/broskos/dell-lab/raw/master/fpga-drivers/fpga-drivers.tgz
+wget https://github.com/broskos/dell-lab/raw/master/fpga-drivers/fpga-drivers.spec
 mkdir /home/heat-admin/fpga-drivers
 tar -xvzf fpga-drivers.tgz -C /home/heat-admin/fpga-drivers
 # replace fpga-drivers/usr/local/lib/igb_uio.ko with the file from the compiled DPDK
