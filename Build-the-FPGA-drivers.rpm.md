@@ -4,7 +4,7 @@ The fpga-drivers rpm contains:
 - a configuration tool that applies additional configs to the FPGA VFs
 - a service for running the above
 
-First we need to build DPDK on the Realtime compute node as described here:  
+First we need to build DPDK on the Realtime compute node as described in the top section here:  
 [Compiling DPDK](https://github.com/broskos/dell-lab/wiki/Compiling-DPDK)
 
 Then we need to replace the igb_uio.ko file in the [fpga-drivers.tgz](https://github.com/broskos/dell-lab/blob/master/fpga-drivers/fpga-drivers.tgz) file.  
@@ -15,8 +15,8 @@ wget https://github.com/broskos/dell-lab/blob/master/fpga-drivers/fpga-drivers.t
 wget https://github.com/broskos/dell-lab/blob/master/fpga-drivers/fpga-drivers.spec
 mkdir /home/heat-admin/fpga-drivers
 tar -xvzf fpga-drivers.tgz -C /home/heat-admin/fpga-drivers
-# replace fpga-drivers/usr/local/lib/igb_uio.ko with the file from the complied DPDK
-cp /home/heat-admin/dpdk//x86_64-native-linuxapp-gcc/build/kernel/linux/igb_uio/igb_uio.ko /home/heat-admin/fpga-drivers/usr/local/lib/igb_uio.ko
+# replace fpga-drivers/usr/local/lib/igb_uio.ko with the file from the compiled DPDK
+cp /home/heat-admin/dpdk/x86_64-native-linuxapp-gcc/build/kernel/linux/igb_uio/igb_uio.ko /home/heat-admin/fpga-drivers/usr/local/lib/igb_uio.ko
 # then recreate the fpga-drivers.tgz
 tar -cvzf fpga-drivers.tgz fpga-drivers/*
 ```
