@@ -4,7 +4,7 @@ yum groupinstall -y "Development Tools"
 yum install -y numactl-devel kernel-rt-devel
 git clone https://github.com/DPDK/dpdk.git 
 cd dpdk/  
-make config T=x86_64-native-linux-gcc && make
+make install T=x86_64-native-linux-gcc DESTDIR=install
 ```
 ## Manually install igb_uio.ko mod and configure VFs
 ```
