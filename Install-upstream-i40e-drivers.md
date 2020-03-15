@@ -6,6 +6,7 @@ Deploy a compute node with the new RT image, then we can build an RPM for the In
 Once the RT compute node is deployed, ensure the rhel-7-server-nfv-rpms repo is present and enabled.  
 
 Next, Install RT kernel headers:
+```
 # yum install kernel-devel kernel-rt-devel gcc -y
 
 Fetch i40e drivers from intel, on the RT compute node:
@@ -26,3 +27,4 @@ pci@0000:88:00.1  p5p2        network        Ethernet Controller XXV710 Intel(R)
 pci@0000:8c:00.0  p5p3        network        Ethernet Controller XXV710 Intel(R) FPGA Programmable Acceleration Card N30
 pci@0000:8c:00.1  p5p4        network        Ethernet Controller XXV710 Intel(R) FPGA Programmable Acceleration Card N30
 
+```
