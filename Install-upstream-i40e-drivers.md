@@ -30,3 +30,6 @@ pci@0000:8c:00.1  p5p4        network        Ethernet Controller XXV710 Intel(R)
 ```
 
 Once the rpm is built for the correct kernel, the package can be staged on the overcloud-realtime-compute image and then installed at first boot.  [Example](https://github.com/broskos/dell-lab/blob/master/scripts/3.1-create-upload-rt-image.sh#L25)
+
+# NOTE: 
+attempts to pre-install the rpm on the image as one would normally do cause the RPM to be installed, but the system still loads the old RHEL provided i40e module after deployment, this is a problem.. To resolve the custom i40e rpm must be removed, then re-installed and the compute node rebooted.  The method demonstrated in the example is a work around for this issue.
