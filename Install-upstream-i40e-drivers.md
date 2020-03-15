@@ -1,7 +1,7 @@
 Closely follow the RH documentation to create a realtime version of the overcloud-full image:
 https://access.redhat.com/documentation/en-us/red_hat_openstack_platform/13/html/advanced_overcloud_customization/realtime-compute
 
-Deploy a compute node with the new RT image, then we can build an RPM for the Intel drivers on that RT compute node.
+Deploy a compute node with the new RT image, then build an RPM for the Intel drivers on that RT compute node.  This will ensure the RPM is built for the correct kernel.
 
 Once the RT compute node is deployed, ensure the rhel-7-server-nfv-rpms repo is present and enabled.  
 
@@ -31,5 +31,9 @@ pci@0000:8c:00.1  p5p4        network        Ethernet Controller XXV710 Intel(R)
 
 Once the rpm is built for the correct kernel, the package can be staged on the overcloud-realtime-compute image and then installed at first boot.  [Example](https://github.com/broskos/dell-lab/blob/master/scripts/3.1-create-upload-rt-image.sh#L25)
 
-# NOTE: 
-attempts to pre-install the rpm on the image as one would normally do cause the RPM to be installed, but the system still loads the old RHEL provided i40e module after deployment, this is a problem.. To resolve the custom i40e rpm must be removed, then re-installed and the compute node rebooted.  The method demonstrated in the example is a work around for this issue.
+# NOTES: 
+1) Attempts to pre-install the rpm on the image as one would normally do cause the RPM to be installed, but the system still loads the old RHEL provided i40e module after deployment, this is a problem.. To resolve the custom i40e rpm must be removed, then re-installed and the compute node rebooted.  The method demonstrated in the example is a work around for this issue.
+
+2) The RPM must be rebuilt and reinstalled after any kernel update/change.
+
+3) The custom RPM should not be needed for RHEL 7.8/8.2
