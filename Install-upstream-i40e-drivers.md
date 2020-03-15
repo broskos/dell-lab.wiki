@@ -28,3 +28,5 @@ pci@0000:8c:00.0  p5p3        network        Ethernet Controller XXV710 Intel(R)
 pci@0000:8c:00.1  p5p4        network        Ethernet Controller XXV710 Intel(R) FPGA Programmable Acceleration Card N30
 
 ```
+
+Once the rpm is built for the correct kernel, the package can be staged on the overcloud-realtime-compute image and then installed at first boot.  [Example](https://github.com/broskos/dell-lab/blob/master/scripts/3.1-create-upload-rt-image.sh#L25)
