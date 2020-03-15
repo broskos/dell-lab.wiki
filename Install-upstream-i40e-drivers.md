@@ -1,0 +1,28 @@
+Closely follow the RH documentation to create a realtime version of the overcloud-full image:
+https://access.redhat.com/documentation/en-us/red_hat_openstack_platform/13/html/advanced_overcloud_customization/realtime-compute
+
+Deploy a compute node with the new RT image, then we can build an RPM for the Intel drivers on that RT compute node.
+
+Once the RT compute node is deployed, ensure the rhel-7-server-nfv-rpms repo is present and enabled.  
+
+Next, Install RT kernel headers:
+# yum install kernel-devel kernel-rt-devel gcc -y
+
+Fetch i40e drivers from intel, on the RT compute node:
+# curl -o i40e-2.10.19.30.tar.gz   https://downloadcenter.intel.com/downloads/eula/24411/Intel-Network-Adapter-Driver-for-PCIe-40-Gigabit-Ethernet-Network-Connections-Under-Linux-?httpDown=https%3A%2F%2Fdownloadmirror.intel.com%2F24411%2Feng%2Fi40e-2.10.19.30.tar.gz
+
+Then build the RPM
+# rpmbuild -tb i40e-2.10.19.30.tar.gz
+Now this rpm can be installed on any RT compute node without the need for any repos, it doesn’t have any dependencies:
+# yum localinstall -y i40e*.rpm
+
+Then reboot to allow the kernel to enumerate the interfaces:
+# reboot
+
+And test with
+# sudo lshw -class network -businfo |grep FPGA
+pci@0000:88:00.0  p5p1        network        Ethernet Controller XXV710 Intel(R) FPGA Programmable Acceleration Card N30
+pci@0000:88:00.1  p5p2        network        Ethernet Controller XXV710 Intel(R) FPGA Programmable Acceleration Card N30
+pci@0000:8c:00.0  p5p3        network        Ethernet Controller XXV710 Intel(R) FPGA Programmable Acceleration Card N30
+pci@0000:8c:00.1  p5p4        network        Ethernet Controller XXV710 Intel(R) FPGA Programmable Acceleration Card N30
+
