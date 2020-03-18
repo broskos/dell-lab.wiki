@@ -21,7 +21,7 @@ If the card(s) need to be updated:
 confirm the install when prompted and wait, this can take 30 minutes before it provides feedback.
 The super rsu package installation performs the firmware flash and bistream update.  
 
-Once the rpm install is complete, power off the server, reboot back to the live cd and run:
+Once the rpm install is complete, power off the server, power back on and boot back to the liveCD and run:
 fpgainfo fme 
 
 to confirm the bistream.  
