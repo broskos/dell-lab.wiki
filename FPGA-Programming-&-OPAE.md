@@ -1,4 +1,4 @@
-Today we have to run the fpga tools (OPAE) from a live cd.  for today this is primarily to program the FGPA cards with the correct firmware and bitstream.  The Altiostar vRAN solution for 4g uses the internal Intel OPAE SDK from RC5_6.  The sdk file name is: N3000_pac_2x1x25g_rc5-6.zip
+Today we have to run the fpga tools (OPAE) from a live cd.  Currently this is primarily to program the FGPA cards with the correct firmware and bitstream.  The Altiostar vRAN solution for 4g uses the internal Intel OPAE SDK from RC5_6.  The sdk file name is: N3000_pac_2x1x25g_rc5-6.zip
 
 Our current build of the live cd with the RC5_6 OPAE is here (internal only):
 https://app.box.com/folder/106367575090
@@ -24,4 +24,4 @@ The super rsu package installation performs the firmware flash and bistream upda
 Once the rpm install is complete, power off the server, reboot back to the live cd and run:
 fpgainfo fme 
 
-to confirm the bistream.
+to confirm the bistream.  
