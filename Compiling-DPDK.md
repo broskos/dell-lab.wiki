@@ -1,7 +1,7 @@
 # Build DPDK
 ```
 yum groupinstall -y "Development Tools"  
-yum install -y numactl-devel kernel-rt-devel
+yum install -y numactl-devel kernel-rt-devel elfutils-libelf-devel
 git clone https://github.com/DPDK/dpdk.git 
 cd dpdk/  
 git checkout v19.11
