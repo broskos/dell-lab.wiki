@@ -22,8 +22,8 @@ cd ..
 ninja -C builddir install
 
 ## then update and rebuilt config_bbdev
-cd 
-/root/flexran-src/misc/bbdev_config_service
-sed -i 's/#define MAX_VFS_FILE "max_vfs"/#define MAX_VFS_FILE "sriov_numvfs"/g' config_app.c
-make
+cd  
+/root/flexran-src/misc/bbdev_config_service  
+sed -i 's/#define MAX_VFS_FILE "max_vfs"/#define MAX_VFS_FILE "sriov_numvfs"/g' config_app.c  
+make  
 
