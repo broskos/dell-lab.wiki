@@ -33,7 +33,7 @@ rpmdev-setuptree
 mv /home/heat-admin/config-fpga.spec rpmbuild/SPECS/
 mv /home/heat-admin/config-fpga.tgz rpmbuild/SOURCES/
 rpmbuild -ba rpmbuild/SPECS/config-fpga.spec 
-cp rpmbuild/RPMS/x86_64/config-fpga-1.0-1.el7.x86_64.rpm /home/heat-admin/
+cp rpmbuild/RPMS/x86_64/config-fpga-2.0-1.el8.x86_64.rpm /home/heat-admin/
 chown -R heat-admin /home/heat-admin
 ```
 
