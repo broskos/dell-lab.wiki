@@ -12,7 +12,7 @@ mkdir flexran-src
 enter flexran-src when prompted for location
 # quit readme and accept license (several times)
 ```
-## first build inih library
+## Build inih library
 ```
 git clone https://github.com/benhoyt/inih
 cd inih
@@ -22,7 +22,7 @@ ninja test
 cd ..
 ninja -C builddir install
 ```
-## then update and rebuilt config_bbdev
+## Update and rebuild config_bbdev
 ```
 cd  
 /root/flexran-src/misc/bbdev_config_service  
