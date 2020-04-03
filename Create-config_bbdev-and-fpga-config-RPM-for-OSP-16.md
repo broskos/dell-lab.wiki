@@ -5,14 +5,15 @@ dnf groupinstall -y "Development Tools"
 dnf install -y numactl-devel kernel-rt-devel elfutils-libelf-devel meson
 
 obtain flexran-19-10-tar.gz
-
+```
 tar -xvf flexran-19-10-tar.gz
 mkdir flexran-src
 ./extract.sh
 enter flexran-src when prompted for location
 quit readme and accept license (several times)
-
+```
 ## first build inih library
+```
 git clone https://github.com/benhoyt/inih
 cd inih
 meson builddir && cd builddir
@@ -20,10 +21,11 @@ ninja
 ninja test
 cd ..
 ninja -C builddir install
-
+```
 ## then update and rebuilt config_bbdev
+```
 cd  
 /root/flexran-src/misc/bbdev_config_service  
 sed -i 's/#define MAX_VFS_FILE "max_vfs"/#define MAX_VFS_FILE "sriov_numvfs"/g' config_app.c  
 make  
-
+```
