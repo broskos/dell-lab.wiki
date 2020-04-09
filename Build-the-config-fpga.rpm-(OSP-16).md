@@ -16,7 +16,7 @@ wget https://github.com/broskos/dell-lab/raw/master/config-fpga/config-fpga.spec
 mkdir /home/heat-admin/config-fpga/
 tar -xvzf config-fpga.tgz -C /home/heat-admin/config-fpga
 # replace config-fpga/usr/local/lib/igb_uio.ko with the file from the compiled DPDK
-cp /home/heat-admin/dpdk/x86_64-native-linux-gcc/build/kernel/linux/igb_uio/igb_uio.ko /home/heat-admin/config-fpga/usr/local/lib/igb_uio.ko
+cp /home/heat-admin/dpdk/x86_64-native-linux-gcc/build/kernel/linux/igb_uio/igb_uio.ko /home/heat-admin/config-fpga/usr/local/lib64/igb_uio.ko
 # then recreate the config-fpga.tgz
 cd /home/heat-admin/config-fpga
 tar -cvzf /home/heat-admin/config-fpga.tgz .
