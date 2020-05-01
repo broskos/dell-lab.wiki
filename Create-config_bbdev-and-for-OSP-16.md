@@ -1,4 +1,4 @@
-## subscript to satellite, then manually enable these two repos:
+## from an OSP deployed RT compute host, subscribe to satellite, then manually enable these two repos:
 subscription-manager repos --enable rhel-8-for-x86_64-nfv-rpms --enable codeready-builder-for-rhel-8-x86_64-rpms
 
 dnf groupinstall -y "Development Tools"  
