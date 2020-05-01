@@ -1,13 +1,8 @@
 The config-fpga rpm contains: 
-- igb_uio.ko compiled from DPDK on the current RT kernel
-- a configuration script which loads the igb_uio driver for the FPGA PF creates 2 VFs per FPGA card and loads vfio-pci for the VFs
+- a configuration script which binds the pci-pf-stub driver to the FPGA PF and creates 2 VFs per FPGA card and binds vfio-pci for the VFs
 - a configuration tool that applies additional configs to the FPGA VFs
 - a service for running the above
 
-First we need to build DPDK on the Realtime compute node as described in the top section here:  
-[Compiling DPDK](https://github.com/broskos/dell-lab/wiki/Compiling-DPDK)
-
-Then we need to replace the igb_uio.ko file in the [config-fpga.tgz](https://github.com/broskos/dell-lab/blob/master/config-fpga/config-fpga.tgz) file.  
 
 ```
 cd /home/heat-admin
