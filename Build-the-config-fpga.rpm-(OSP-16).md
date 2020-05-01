@@ -1,8 +1,9 @@
 The config-fpga rpm contains: 
 - a configuration script which binds the pci-pf-stub driver to the FPGA PF and creates 2 VFs per FPGA card and binds vfio-pci for the VFs
-- a configuration tool that applies additional configs to the FPGA VFs
+- a  configuration tool that applies additional configs to the FPGA VFs (config_bbdev)
 - a service for running the above
 
+First, create a RT compute node and create the patched config_bbdev:
 
 ```
 cd /home/heat-admin
