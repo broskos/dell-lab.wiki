@@ -4,7 +4,9 @@ subscription-manager repos --enable rhel-8-for-x86_64-nfv-rpms --enable coderead
 dnf groupinstall -y "Development Tools"  
 dnf install -y numactl-devel kernel-rt-devel elfutils-libelf-devel meson
 
-obtain flexran-19-10-tar.gz
+obtain flexran-19-10-tar.gz from here:
+https://drive.google.com/drive/u/0/folders/1NT2rxvOXueDgZZsgweh7Lxgdaaa6zcRS
+  
 ```
 tar -xvf flexran-19-10-tar.gz
 mkdir flexran-src
