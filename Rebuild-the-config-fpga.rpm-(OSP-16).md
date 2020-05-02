@@ -3,6 +3,8 @@ The config-fpga rpm contains:
 - a  configuration tool that applies additional configs to the FPGA VFs (config_bbdev)
 - a service for running the above
 
+It shouldn't really be necessary to rebuild this rpm as it has very little dependency on the underlying system, or the RT compute node.  However, if it is necessary for some reason, these notes may be useful.
+
 First, create a RT compute node and create the patched config_bbdev:
 
 ```
@@ -11,8 +13,7 @@ wget https://github.com/broskos/dell-lab/raw/master/config-fpga/config-fpga.tgz
 wget https://github.com/broskos/dell-lab/raw/master/config-fpga/config-fpga.spec
 mkdir /home/heat-admin/config-fpga/
 tar -xvzf config-fpga.tgz -C /home/heat-admin/config-fpga
-# replace config-fpga/usr/local/lib/igb_uio.ko with the file from the compiled DPDK
-cp /home/heat-admin/dpdk/x86_64-native-linux-gcc/build/kernel/linux/igb_uio/igb_uio.ko /home/heat-admin/config-fpga/usr/local/lib64/igb_uio.ko
+# replace the config_bbdev from the rpm with the new one that was created
 # then recreate the config-fpga.tgz
 cd /home/heat-admin/config-fpga
 tar -cvzf /home/heat-admin/config-fpga.tgz .
@@ -20,7 +21,7 @@ tar -cvzf /home/heat-admin/config-fpga.tgz .
 
 
 Now we need to create the config-fpga rpm. 
-Copy the updated config-fpga.tgz file and the [config-fpga.spec](https://github.com/broskos/dell-lab/blob/master/config-fpga/config-fpga.spec) to a RT compute node
+
 
 ### on the RT compute node:
 ```
