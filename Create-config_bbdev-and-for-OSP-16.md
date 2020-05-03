@@ -12,7 +12,7 @@ tar -xvf flexran-19-10-tar.gz
 mkdir flexran-src
 ./extract.sh
 enter flexran-src when prompted for location
-# quit readme and accept license (several times)
+# quit readme and accept license - you have to hit Y Enter (several times)
 ```
 ## Build inih library
 ```
