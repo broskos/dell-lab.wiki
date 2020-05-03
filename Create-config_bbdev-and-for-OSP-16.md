@@ -18,6 +18,7 @@ enter flexran-src when prompted for location
 ```
 git clone https://github.com/benhoyt/inih
 cd inih
+git checkout r48
 meson builddir && cd builddir
 ninja
 ninja test
