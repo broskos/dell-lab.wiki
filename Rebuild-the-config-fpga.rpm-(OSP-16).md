@@ -9,8 +9,8 @@ The config-fpga.tgz file contains a patched config_bbdev which was created with 
 
 ```
 cd /home/heat-admin
-wget https://github.com/broskos/dell-lab/raw/master/config-fpga/config-fpga.tgz
-wget https://github.com/broskos/dell-lab/raw/master/config-fpga/config-fpga.spec
+wget https://raw.githubusercontent.com/broskos/dell-lab/master/config-fpga/config-fpga.tgz
+wget https://raw.githubusercontent.com/broskos/dell-lab/master/config-fpga//config-fpga.spec
 mkdir /home/heat-admin/config-fpga/
 tar -xvzf config-fpga.tgz -C /home/heat-admin/config-fpga
 # fix or add whatever you are needing the rebuild for
