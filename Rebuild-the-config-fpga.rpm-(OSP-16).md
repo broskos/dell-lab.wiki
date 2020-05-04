@@ -5,7 +5,7 @@ The config-fpga rpm contains:
 
 It shouldn't really be necessary to rebuild this rpm as it has very little dependency on the underlying system, or the RT compute node.  However, if it is necessary for some reason, these notes may be useful.
 
-The config-fpga.tgz file contains a patched config_bbdev which was created with this process [patched config_bbdev](https://github.com/broskos/dell-lab/wiki/Create-patched-config_bbdev-and-for-OSP-16):
+The config-fpga.tgz file contains a patched config_bbdev which was created with this process: [patched config_bbdev](https://github.com/broskos/dell-lab/wiki/Create-patched-config_bbdev-and-for-OSP-16):
 
 ```
 cd /home/heat-admin
