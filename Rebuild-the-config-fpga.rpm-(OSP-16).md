@@ -5,7 +5,7 @@ The config-fpga rpm contains:
 
 It shouldn't really be necessary to rebuild this rpm as it has very little dependency on the underlying system, or the RT compute node.  However, if it is necessary for some reason, these notes may be useful.
 
-First, create a RT compute node and create the patched config_bbdev [patched config_bbdev](https://github.com/broskos/dell-lab/wiki/Compiling-DPDK):
+The config-fpga.tgz file contains a patched config_bbdev which was created with this process [patched config_bbdev](https://github.com/broskos/dell-lab/wiki/Create-patched-config_bbdev-and-for-OSP-16):
 
 ```
 cd /home/heat-admin
@@ -13,7 +13,7 @@ wget https://github.com/broskos/dell-lab/raw/master/config-fpga/config-fpga.tgz
 wget https://github.com/broskos/dell-lab/raw/master/config-fpga/config-fpga.spec
 mkdir /home/heat-admin/config-fpga/
 tar -xvzf config-fpga.tgz -C /home/heat-admin/config-fpga
-# replace the config_bbdev from the rpm with the new one that was created
+# fix or add whatever you are needing the rebuild for
 # then recreate the config-fpga.tgz
 cd /home/heat-admin/config-fpga
 tar -cvzf /home/heat-admin/config-fpga.tgz .
