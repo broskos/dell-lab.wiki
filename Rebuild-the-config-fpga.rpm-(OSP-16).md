@@ -22,8 +22,6 @@ tar -cvzf /home/heat-admin/config-fpga.tgz .
 
 Now we need to create the config-fpga rpm. 
 
-
-### on the RT compute node:
 ```
 cd /root
 rpmdev-setuptree
