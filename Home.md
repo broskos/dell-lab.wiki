@@ -49,7 +49,7 @@ is just cleaner for support.  If there is a problem, end users can get support f
 will be: 0x2392950A010501.  If using software vendor provided bitstream then check with software vendor for the proper ID.
   During our trial we used the Intel provided bistream with the file name: turbo4g_2x1x25g_2fvl_unsigned_20ww01.bin
   
-#Validation
+# Validation
 - use:   
   lshw -c network -businfo |grep FPGA  
 To verify that the NICs are properly enumerated.  If any are named "eth" then see the section above regarding biosdevnames
