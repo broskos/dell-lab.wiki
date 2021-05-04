@@ -46,7 +46,7 @@ is just cleaner for support.  If there is a problem, end users can get support f
   just avoid if where we can.  The firmware can be updated as directed without support issues as RH doesn't ship firmware here.
 -  ensure we have the current fpga firmware per section 8.1
 - ensure we have the correct bitstream.  When running FEC for 4G with the sample Intel provided bitstream the bitstream id 
-will be: 0x2392950A010501.  If using software vendor provided bitstream then check with software vendor for the proper ID.
+will be: 0x2392950A010501 (find the bitstream id with: **fpgainfo fme**).  If using software vendor provided bitstream then check with software vendor for the proper ID.
   During our trial we used the Intel provided bistream with the file name: turbo4g_2x1x25g_2fvl_unsigned_20ww01.bin
   
 # Validation
