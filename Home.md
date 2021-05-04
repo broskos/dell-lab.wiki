@@ -45,8 +45,8 @@ Here is an [example of our vdu compute node parameters](https://github.com/brosk
 is just cleaner for support.  If there is a problem, end users can get support from Red Hat if we stick to the versions it ships. 
   Then again, if something doesn't work or whatever, it may be necessary to use the Intel version for a period of time, we 
   just avoid if where we can.  The firmware can be updated as directed without support issues as RH doesn't ship firmware here.
--  ensure we have the current fpga firmware per section 8.1
-- ensure we have the correct bitstream.  When running FEC for 4G with the sample Intel provided bitstream, the bitstream id 
+-  Ensure we have the current fpga firmware per section 8.1
+- Ensure we have the correct bitstream.  When running FEC for 4G with the sample Intel provided bitstream, the bitstream id 
 will be:   
   **Bitstream ID: 0x2392950A010501**   
   (find the bitstream id with: **fpgainfo fme**).  
