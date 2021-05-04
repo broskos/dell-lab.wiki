@@ -38,29 +38,33 @@ added a few things too:
 Here is an [example of our vdu compute node parameters](https://github.com/broskos/dell-lab/blob/master/templates/environments/lab-environment-edge1.yaml#L66-L111)
 
 ## Install the Intel Accelleration stack v1.3.1  
-- Follow the guide from [Intel here](https://www.intel.com/content/www/us/en/programmable/documentation/zsf1588015530773.htmlra-www.html#axn1588110324808) for section 4.1.2.1  
+- Follow the guide from [Intel here](https://www.intel.com/content/www/us/en/programmable/documentation/zsf1588015530773.htmlra-www.html#axn1588110324808) for section 4.1.2.1
+  - Be sure to disable the EPEL repository after the FPGA tools get installed.
 - Identify your card per section 5
 - I would avoid updating the xl710 driver to the Intel version in section 6.  We found the one that shipped with RHEL worked fine.  This
 is just cleaner for support.  If there is a problem, end users can get support from Red Hat if we stick to the versions it ships. 
   Then again, if something doesn't work or whatever, it may be necessary to use the Intel version for a period of time, we 
   just avoid if where we can.  The firmware can be updated as directed without support issues as RH doesn't ship firmware here.
 -  ensure we have the current fpga firmware per section 8.1
-- ensure we have the correct bitstream.  When running FEC for 4G with the sample Intel provided bitstream the bitstream id 
-will be: 0x2392950A010501 (find the bitstream id with: **fpgainfo fme**).  If using software vendor provided bitstream then check with software vendor for the proper ID.
-  During our trial we used the Intel provided bistream with the file name: turbo4g_2x1x25g_2fvl_unsigned_20ww01.bin
+- ensure we have the correct bitstream.  When running FEC for 4G with the sample Intel provided bitstream, the bitstream id 
+will be:   
+  **Bitstream ID: 0x2392950A010501**   
+  (find the bitstream id with: **fpgainfo fme**).  
+  If using software vendor provided bitstream then check with software vendor for the proper ID.  
+  During our trial we used the Intel provided bistream with the file name: **turbo4g_2x1x25g_2fvl_unsigned_20ww01.bin**
   
 # Validation
 - use:   
-  lshw -c network -businfo |grep FPGA  
+  **lshw -c network -businfo |grep FPGA**  
 To verify that the NICs are properly enumerated.  If any are named "eth" then see the section above regarding biosdevnames
 - use:  
-lspci -vd1172:  
+**lspci -vd1172:**  
   and note the following:  
-  - For 4G, you should expect to see a device returned with the id **1172:5052**, if not you don't have the right bistream
-  - You should also see 2 devices with the id **1172:5050**, if not then the FEC Virtual Functions (VFs) are not getting created.  
+  - For 4G, you should expect to see a device returned with the id **1172:5052** (PF), if not you don't have the right bistream
+  - You should also see 2 devices with the id **1172:5050** (VF), if not then the FEC Virtual Functions (VFs) are not getting created.  
     Review the information above for the unsupported config-fpga.rpm above
 - if you build VMs and put them on the Fronthaul network but can't ping their fronthaul IPs then ensure the VDU compute
-  host has the following rpm: opae-intel-fpga-driver.rpm.  This is provided as part of the Intel Accelleration stack discussed above
+  host has the following rpm: **opae-intel-fpga-driver.rpm**.  This is provided as part of the Intel Accelleration stack discussed above
   and is a requirement during runtime.  Most of the other RPMs from the acelleration stack are for programming and monitoring the card
   but without opae-intel-fpga-driver on the host VMs connected to FPGA provided NIC VFs will not respond to pings.
   
