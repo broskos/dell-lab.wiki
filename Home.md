@@ -2,7 +2,7 @@
 
 for this project we tested two versions of Intels N3000 FGPA cards.
 
-- N3000-v2
+- N3000-2
 - N3000-N
 
 ## First things first, we need to build and an image for our RHOSP16.1 compute node with the RHEL-8.2-RT Kernel.
