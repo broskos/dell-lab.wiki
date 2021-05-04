@@ -54,16 +54,16 @@ will be:
   During our trial we used the Intel provided bistream with the file name: **turbo4g_2x1x25g_2fvl_unsigned_20ww01.bin**
   
 # Validation
-- use:   
+- Use:   
   **lshw -c network -businfo |grep FPGA**  
 To verify that the NICs are properly enumerated.  If any are named "eth" then see the section above regarding biosdevnames
-- use:  
+- Use:  
 **lspci -vd1172:**  
   and note the following:  
   - For 4G, you should expect to see a device returned with the id **1172:5052** (PF), if not you don't have the right bistream
   - You should also see 2 devices with the id **1172:5050** (VF), if not then the FEC Virtual Functions (VFs) are not getting created.  
-    Review the information above for the unsupported config-fpga.rpm above
-- if you build VMs and put them on the Fronthaul network but can't ping their fronthaul IPs then ensure the VDU compute
+    Review the information above for the unsupported config-fpga.rpm
+- If you build VMs and put them on the Fronthaul network but can't ping their fronthaul IPs then ensure the VDU compute
   host has the following rpm: **opae-intel-fpga-driver.rpm**.  This is provided as part of the Intel Accelleration stack discussed above
   and is a requirement during runtime.  Most of the other RPMs from the acelleration stack are for programming and monitoring the card
   but without opae-intel-fpga-driver on the host VMs connected to FPGA provided NIC VFs will not respond to pings.
