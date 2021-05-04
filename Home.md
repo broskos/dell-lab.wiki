@@ -1,11 +1,11 @@
-#Using Intel N3000 FPGA with RHOSP16.1 for vRAN.
+# Using Intel N3000 FPGA with RHOSP16.1 for vRAN.
 
 for this project we tested two versions of Intels N3000 FGPA cards.
 
 - N3000-v2
 - N3000-N
 
-##First things first, we need to build and an image for our RHOSP16.1 compute node with the RHEL-8.2-RT Kernel.
+## First things first, we need to build and an image for our RHOSP16.1 compute node with the RHEL-8.2-RT Kernel.
 
 Here is an example script that we used to create our custom compute image with the tools and configs that we needed:  
 [3.3-create-upload-rt-image.sh](https://github.com/broskos/dell-lab/blob/master/scripts/3.3-create-upload-rt-image.sh)
